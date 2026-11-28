@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta · Los Arcos</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana, de barra de pueblo manchego; clara y rápida de leer con una mano.
+   IDEA: la fachada encalada con zócalo añil y sus tres arcos, como la tarjeta NFC.
+   PICTURE: arcada SVG a todo el ancho con la luz cálida de la barra tras los arcos.
+   COLOUR and TYPE: cal blanca, añil, ocre cerveza; Anton para rótulos, Montserrat para texto.
+   LAYOUT: cabecera-fachada, pestañas pegajosas, listas con precios alineados (media / ración). */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf6,#0f1d3d);--ink:light-dark(#152447,#f3f1ea);--soft:light-dark(#55607a,#b9c0d4);
+ --blue:light-dark(#1f4696,#2a58b8);--wall:light-dark(#ffffff,#16284f);--ochre:#e0a526;--line:light-dark(#e3e1d8,#27396a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow{animation:none!important}}
+.facade{background:var(--blue);color:#fff;position:relative}
+.facade svg{display:block;width:100%;height:clamp(150px,32vw,280px)}
+.glow{animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.75}to{opacity:1}}
+.title{padding:18px max(5vw,16px) 22px;max-width:760px;margin:0 auto}
+h1{font:400 clamp(40px,11vw,60px)/1.02 Anton,Impact,sans-serif;margin:0;letter-spacing:.01em}
+.sub{margin:6px 0 0;font-weight:600;opacity:.92}
+.sub span{white-space:nowrap}
+.note{display:inline-block;margin-top:12px;background:var(--ochre);color:#1a1405;font-size:13px;font-weight:800;padding:4px 10px;border-radius:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:760px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.scroll{overflow-x:auto}
+main{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 40px}
+.search{display:flex;gap:8px;margin:16px 0 4px}
+.search input{flex:1;font:16px Montserrat,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--wall);color:var(--ink);min-height:44px}
+.search button{font:600 15px Montserrat,sans-serif;border:0;border-radius:10px;padding:0 14px;background:var(--line);color:var(--ink);min-height:44px;cursor:pointer}
+section{margin-top:26px}
+h2{font:400 32px/1.05 Anton,Impact,sans-serif;margin:0 0 4px;color:var(--blue);display:flex;justify-content:space-between;align-items:end;gap:10px}
+:root[data-theme=dark] h2{color:#9fb8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9fb8ff}}
+.cols{font:600 12px Montserrat,sans-serif;color:var(--soft);display:flex;gap:0}
+.cols span,.p{width:72px;text-align:right}
+.intro{color:var(--soft);font-size:14px;margin:0 0 6px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line)}
+li .n{flex:1}
+li .n b{font-weight:600}
+li .n small{display:block;color:var(--soft);font-size:13px;line-height:1.4;margin-top:2px}
+.tag{font-size:12px;font-weight:800;color:#1a1405;background:var(--ochre);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.p{flex:none;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.p.e{color:var(--soft);font-weight:400}
+.empty{padding:30px 0;color:var(--soft);text-align:center}
+footer{background:var(--blue);color:#fff;padding:28px max(5vw,16px)}
+footer div{max-width:760px;margin:0 auto}
+footer p{margin:4px 0}
+footer a{color:#fff}
+@media(max-width:420px){.cols span,.p{width:66px;font-size:15px}li{gap:6px}}
+</style>
+</head>
+<body>
+<header class="facade">
+ <svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Fachada encalada con tres arcos">
+  <defs>
+   <radialGradient id="luz" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#ffd77a"/><stop offset=".6" stop-color="#e0a526"/><stop offset="1" stop-color="#8a5a10"/></radialGradient>
+   <linearGradient id="cal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ecebe4"/></linearGradient>
+   <path id="hueco" d="M0 240 V110 a70 70 0 0 1 140 0 V240 Z"/>
+  </defs>
+  <rect width="800" height="240" fill="url(#cal)"/>
+  <g class="glow">
+   <use href="#hueco" x="95" fill="url(#luz)"/><use href="#hueco" x="330" fill="url(#luz)"/><use href="#hueco" x="565" fill="url(#luz)"/>
+  </g>
+  <g fill="#7a4a0c" opacity=".55">
+   <rect x="148" y="168" width="22" height="40" rx="3"/><rect x="383" y="160" width="26" height="48" rx="3"/><rect x="618" y="168" width="22" height="40" rx="3"/>
+  </g>
+  <g fill="#fff6dc" opacity=".8"><rect x="148" y="160" width="22" height="10" rx="4"/><rect x="383" y="152" width="26" height="10" rx="4"/><rect x="618" y="160" width="22" height="10" rx="4"/></g>
+  <rect y="214" width="800" height="26" fill="#1f4696"/>
+  <rect y="210" width="800" height="5" fill="#173a80"/>
+ </svg>
+ <div class="title">
+  <h1>Cervecería Los Arcos</h1>
+  <p class="sub">Tapas, raciones y cerveza bien fría · <span>Alcázar de San Juan</span></p>
+  <span class="note">Carta orientativa · precios de ejemplo</span>
+ </div>
+</header>
+
+<nav aria-label="Secciones"><div class="scroll" id="tabs"></div></nav>
+
+<main>
+ <form class="search" id="f" role="search">
+  <input id="q" type="search" placeholder="Buscar: oreja, caña, bocadillo…" aria-label="Buscar en la carta" autocomplete="off">
+  <button type="button" id="clr">Borrar</button>
+ </form>
+ <div id="carta"></div>
+</main>
+
+<footer>
+ <div>
+  <p><b>Cervecería Los Arcos</b></p>
+  <p>C. Paloma, 36 · 13600 Alcázar de San Juan (Ciudad Real)</p>
+  <p>Tel. <a href="tel:+34655804316">655 80 43 16</a></p>
+  <p style="opacity:.8;font-size:14px;margin-top:12px">Si tienes alguna alergia o intolerancia, pregunta al personal. IVA incluido.</p>
+ </div>
+</footer>
+
+<script>
+{
+/* ======= EDITA AQUÍ LA CARTA =======
+   p: precio de ración (o único).  m: precio de media ración (opcional).
+   d: descripción corta (opcional).  t: etiqueta destacada (opcional). */
+const CARTA = [
+ {id:"cervezas", nombre:"Cervezas", intro:"Con cada consumición, tapa de cortesía.", items:[
+  {n:"Caña", p:1.60},{n:"Doble", p:2.20},{n:"Jarra", p:3.00},
+  {n:"Tercio", p:2.50},{n:"Clara con limón", p:1.80},
+  {n:"Cerveza sin alcohol", p:2.20},{n:"Cerveza tostada", p:2.60}]},
+ {id:"vinos", nombre:"Vinos y vermut", items:[
+  {n:"Vino de la casa", d:"Tinto o blanco", p:1.60},
+  {n:"Copa D.O. La Mancha", d:"Tinto, blanco o rosado", p:2.50},
+  {n:"Tinto de verano", p:2.20},{n:"Vermut de grifo", p:2.80}]},
+ {id:"refrescos", nombre:"Refrescos y cafés", items:[
+  {n:"Refrescos", p:2.20},{n:"Zumos", p:2.20},{n:"Agua", p:1.50},
+  {n:"Café solo", p:1.30},{n:"Café cortado", p:1.40},{n:"Café con leche", p:1.60},{n:"Infusiones", p:1.40}]},
+ {id:"raciones", nombre:"Raciones", medias:true, items:[
+  {n:"Oreja a la plancha", d:"Con ajo, perejil y pimentón", m:5.50, p:9.00, t:"La de la casa"},
+  {n:"Oreja en salsa", d:"Salsa picantita", m:5.80, p:9.50},
+  {n:"Queso manchego curado", m:7.00, p:12.00},
+  {n:"Jamón serrano", m:8.00, p:14.00},
+  {n:"Lomo de orza", m:6.50, p:11.00},
+  {n:"Pisto manchego con huevo", m:4.80, p:8.00},
+  {n:"Croquetas caseras", d:"De jamón", m:4.50, p:8.00},
+  {n:"Calamares a la romana", m:6.00, p:10.00},
+  {n:"Boquerones en vinagre", m:4.80, p:8.00},
+  {n:"Patatas bravas", m:3.80, p:6.00},
+  {n:"Champiñones al ajillo", m:4.20, p:7.00},
+  {n:"Ensaladilla rusa", m:4.20, p:7.00},
+  {n:"Morcilla de cebolla", m:4.20, p:7.00}]},
+ {id:"bocadillos", nombre:"Bocadillos", items:[
+  {n:"Pepito de lomo", d:"Con pimientos o queso", p:4.50},
+  {n:"Calamares", p:5.00},{n:"Bacon y queso", p:4.50},
+  {n:"Tortilla de patatas", p:4.00},{n:"Jamón serrano", p:5.00},
+  {n:"Montado de oreja", p:3.50}]},
+ {id:"copas", nombre:"Copas", items:[
+  {n:"Combinado nacional", p:6.00},{n:"Combinado premium", p:8.00},{n:"Chupito", p:2.00}]}
+];
+/* =================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = v => v == null ? "" : v.toFixed(2).replace(".", ",") + " €";
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const $c = document.getElementById("carta"), $q = document.getElementById("q"), $t = document.getElementById("tabs");
+
+$t.innerHTML = CARTA.map(s => `<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.nombre)}</a>`).join("");
+
+function render(){
+ const q = norm($q.value.trim());
+ const html = CARTA.map(s => {
+  const its = s.items.filter(i => !q || norm(i.n + " " + (i.d || "") + " " + s.nombre).includes(q));
+  if (!its.length) return "";
+  const head = s.medias ? `<span class="cols"><span>Media</span><span>Ración</span></span>` : "";
+  return `<section id="${esc(s.id)}"><h2>${esc(s.nombre)}${head}</h2>` +
+   (s.intro && !q ? `<p class="intro">${esc(s.intro)}</p>` : "") +
+   `<ul>${its.map(i => `<li><span class="n"><b>${esc(i.n)}</b>${i.t ? `<span class="tag">${esc(i.t)}</span>` : ""}` +
+     `${i.d ? `<small>${esc(i.d)}</small>` : ""}</span>` +
+     (s.medias ? `<span class="p e">${i.m ? eur(i.m) : "—"}</span>` : "") +
+     `<span class="p">${eur(i.p)}</span></li>`).join("")}</ul></section>`;
+ }).join("");
+ $c.innerHTML = html || `<p class="empty">No hay nada con «${esc($q.value)}». Prueba con otra palabra.</p>`;
+ watch();
+}
+
+let io;
+function watch(){
+ if (io) io.disconnect();
+ io = new IntersectionObserver(es => {
+  es.forEach(e => {
+   if (!e.isIntersecting) return;
+   for (const a of $t.children) a.classList.toggle("on", a.dataset.id === e.target.id);
+   const on = $t.querySelector(".on");
+   if (on) $t.scrollTo({left: on.offsetLeft - 16, behavior: "smooth"});
+  });
+ }, {rootMargin: "-80px 0px -65% 0px"});
+ document.querySelectorAll("main section").forEach(s => io.observe(s));
+}
+
+$q.addEventListener("input", render);
+document.getElementById("clr").addEventListener("click", () => { $q.value = ""; render(); $q.focus(); });
+document.getElementById("f").addEventListener("submit", e => e.preventDefault());
+render();
+}
+</script>
+</body>
+</html>
